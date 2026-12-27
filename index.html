@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5Lw6Q85n6tJysotdaH9TzA1CCP/eLZqpsBq44sQZoK8='; style-src 'sha256-AvZHypiBiD1xIUa9UZj8gxuytTvf6wbackdc3MC++f8='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Agentic Commerce — public synthetic replay</title>
+<link rel="icon" href="data:,">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #0d1015; color: #f3f5f9; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1040px; margin: 0 auto; padding: 12px 14px 40px; }
+h1 { font-size: 1.3rem; line-height: 1.25; margin: 4px 0; }
+h2 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: #9fd2ff; margin: 0 0 8px; }
+p { margin: 0 0 8px; }
+.truth { position: sticky; top: 0; z-index: 2; margin: 0; padding: 7px 14px; background: #2a2312; border-bottom: 1px solid #7a6426; color: #ffe09a; font-size: .78rem; font-weight: 700; text-align: center; }
+.lede { color: #d6dce6; margin-bottom: 4px; }
+.meta, .note, .who, .reason, .muted { color: #b7c0cf; font-size: .84rem; }
+.picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+.picker button:last-child { grid-column: 1 / -1; }
+button { min-height: 44px; min-width: 44px; padding: 8px 10px; border: 1px solid #46536a; border-radius: 8px; background: #1b212b; color: #f3f5f9; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { color: #8994a7; border-color: #2c3442; background: #141921; cursor: default; }
+button[aria-pressed="true"] { border-color: #9fd2ff; background: #16324a; box-shadow: inset 0 -3px 0 #9fd2ff; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+.progress { display: flex; gap: 4px; list-style: none; margin: 0 0 8px; padding: 0; }
+.progress li { flex: 1; height: 5px; border-radius: 3px; background: #2c3442; }
+.progress li.done { background: #5b86ad; }
+.progress li.current { background: #9fd2ff; }
+.status { font-weight: 700; margin-bottom: 8px; min-height: 2.9em; }
+.controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.controls .wide, .controls .reason { grid-column: 1 / -1; }
+#handoff:enabled, #next:enabled { background: #9fd2ff; border-color: #9fd2ff; color: #07131f; }
+.reason { margin: 0; }
+.note { margin: 12px 0 8px; }
+.tag { display: inline-block; margin: 0 0 8px; padding: 2px 8px; border: 1px solid #ffd166; border-radius: 99px; color: #ffe09a; font-size: .76rem; font-weight: 700; }
+.tag:empty { display: none; }
+.panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.panel { min-width: 0; padding: 12px; margin-bottom: 10px; border: 1px solid #2c3442; border-radius: 10px; background: #151a22; }
+.panels .panel { margin-bottom: 0; }
+.panels { margin-bottom: 10px; }
+.headline { font-weight: 700; }
+.good { color: #8ee8b4; }
+.bad { color: #ffadad; }
+.quote { padding: 8px 10px; border-left: 3px solid #9fd2ff; background: #0f141b; }
+dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 10px; margin: 0 0 8px; }
+dt { color: #b7c0cf; font-size: .84rem; }
+dd { margin: 0; min-width: 0; }
+ul { margin: 0 0 8px; padding-left: 18px; }
+.inspector { margin-bottom: 10px; padding: 0 12px; border: 1px solid #2c3442; border-radius: 10px; background: #151a22; }
+summary { min-height: 44px; padding: 11px 0; cursor: pointer; font-weight: 600; }
+pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, Consolas, monospace; color: #dbe3ee; }
+.limits { color: #b7c0cf; font-size: .84rem; }
+@media (min-width: 768px) {
+  main { padding: 20px 24px 48px; }
+  h1 { font-size: 1.7rem; }
+  .picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .picker button:last-child { grid-column: auto; }
+  .panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .controls .wide { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<p class="truth" data-testid="truth">Public recorded replay · Synthetic data · No AI model · Not live</p>
+<main>
+<header>
+<h1>Agentic Commerce — recorded technical demo</h1>
+<p class="lede">A buyer asks. The seller offers only what its fixture catalogue verifies, and hands off only on explicit consent. This is a technical demonstration only; no buying, signups, commercial service or data collection.</p>
+<p class="meta" id="recorded-line"></p>
+</header>
+<nav aria-label="Scenarios"><div class="picker" id="picker"></div></nav>
+<section aria-label="Replay controls">
+<ol class="progress" id="progress" aria-hidden="true"></ol>
+<p class="status" id="status" data-testid="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="controls">
+<button type="button" id="prev" data-testid="prev">Previous</button>
+<button type="button" id="next" data-testid="next">Next step</button>
+<button type="button" id="restart" data-testid="restart">Restart</button>
+<button type="button" id="handoff" class="wide" data-testid="handoff" aria-describedby="handoff-reason">Replay recorded handoff</button>
+<p class="reason" id="handoff-reason"></p>
+</div>
+</section>
+<p class="note" id="scenario-note"></p>
+<p class="tag" id="step-tag"></p>
+<div class="panels">
+<section class="panel" data-testid="buyer" aria-labelledby="buyer-title">
+<h2 id="buyer-title">Buyer side</h2>
+<p class="who" id="buyer-who"></p>
+<div id="buyer-body"></div>
+</section>
+<section class="panel" data-testid="seller" aria-labelledby="seller-title">
+<h2 id="seller-title">Seller side</h2>
+<div id="seller-body"></div>
+</section>
+</div>
+<section class="panel" data-testid="feedback" aria-labelledby="feedback-title">
+<h2 id="feedback-title">Owner feedback</h2>
+<div id="feedback-body"></div>
+</section>
+<details class="inspector">
+<summary data-testid="raw-inspector">Public redacted recorded JSON for this step</summary>
+<pre id="raw-json"></pre>
+</details>
+<section class="panel" aria-labelledby="evidence-title">
+<h2 id="evidence-title">About this recording</h2>
+<dl id="evidence"></dl>
+<ul class="limits">
+<li>Buyer and seller are separate code paths in one process and repository, sharing one deterministic text parser. They are not independent autonomous AI agents.</li>
+<li>Identifiers and version labels are replaced by neutral aliases. The local endpoint and private provenance are redacted. Destinations are inert reserved-domain text and were never visited.</li>
+<li>No orders, payments, real accounts or external data.</li>
+<li>Payload cost fields are fixed constants in the code, not measured billing.</li>
+<li>Review hypotheses are fixed rules. Nothing is learned or promoted automatically.</li>
+</ul>
+</section>
+</main>
+<noscript><p>This replay needs JavaScript. It sends nothing anywhere.</p></noscript>
+<script type="application/json" id="capture-data">{"schemaVersion":"public-synthetic-replay@1","capturedAt":"2026-12-27","fixtureClock":{"epochMs":1798100000000,"iso":"2026-12-24T08:13:20.000Z"},"scenariosSha256":"596d067f9bbd14b72e180cce34e42c61885441ab723b63284df9c83ddc1db69f","scenarios":[{"id":"s1","tenant":"merchant-a","steps":[{"id":"discovery","type":"discovery","actor":"merchant-a-buyer","exchange":{"method":"GET","path":"/.well-known/agent-card.json","requestBody":null,"status":200,"responseBody":{"name":"Local synthetic commerce seller","description":"Routes a scoped synthetic buyer to its fixture merchant. No real orders or payments.","version":"0.3.0","supportedInterfaces":[{"url":"[local synthetic endpoint redacted]/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"capabilities":{"streaming":false,"pushNotifications":false,"extendedAgentCard":false},"defaultInputModes":["application/json","text/plain"],"defaultOutputModes":["application/json"],"skills":[{"id":"verified-synthetic-offer","name":"Find verified synthetic offers","description":"Accepts one structured intent, a supported bounded English/Danish text request, or an explicitly authorized structured handoff. No purchase execution.","tags":["commerce","product-discovery","synthetic-only"],"inputModes":["application/json","text/plain"],"outputModes":["application/json"]}],"securitySchemes":{"bearer":{"httpAuthSecurityScheme":{"scheme":"Bearer"}}},"securityRequirements":[{"schemes":{"bearer":{"list":[]}}}]}},"observed":null},{"id":"offer","type":"offer-request","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-1","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-1","parts":[{"text":"Find 1 silk accessory with a total budget of 400 DKK"}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-1","result":{"message":{"role":"ROLE_AGENT","messageId":"message-2","contextId":"context-1","parts":[{"data":{"kind":"intent","intent":{"locale":"en","category":"accessories","budgetMinor":40000,"currency":"DKK","quantity":1,"attributes":{"material":"silk"}},"response":{"requestId":"request-1","seller":"Merchant A (synthetic)","status":"offer","reason":"verified_synthetic_offer","offers":[{"offerId":"offer-1","sku":"P-ACCESS-1","name":"Synthetic silk scarf","priceMinor":39900,"currency":"DKK","quantity":1,"availableQuantity":5,"totalMinor":39900,"revision":1,"releaseVersion":1,"sourceRef":"fixture:merchant-a:P-ACCESS-1","observedMs":1798100000000,"expiresMs":1798100300000}],"agentVersion":"synthetic-deterministic-v1"}}}]}}}},"observed":null},{"id":"handoff","type":"handoff","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-2","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-3","parts":[{"data":{"handoff":{"offerId":"offer-1","authorize":true,"idempotencyKey":"idempotency-1"}}}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-2","result":{"message":{"role":"ROLE_AGENT","messageId":"message-4","contextId":"context-2","parts":[{"data":{"handoffId":"handoff-1","offerId":"offer-1","destination":"https://merchant-a.example.invalid/product/P-ACCESS-1","expiresMs":1798100120000,"simulated":true,"replayed":false}}]}}}},"observed":{"handoffsStored":1}},{"id":"handoff-repeat","type":"handoff-repeat","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-3","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-5","parts":[{"data":{"handoff":{"offerId":"offer-1","authorize":true,"idempotencyKey":"idempotency-1"}}}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-3","result":{"message":{"role":"ROLE_AGENT","messageId":"message-6","contextId":"context-3","parts":[{"data":{"handoffId":"handoff-1","offerId":"offer-1","destination":"https://merchant-a.example.invalid/product/P-ACCESS-1","expiresMs":1798100120000,"simulated":true,"replayed":true}}]}}}},"observed":{"handoffsStored":1}},{"id":"feedback","type":"owner-feedback","actor":"merchant-a-owner","exchange":{"method":"GET","path":"/api/merchant/feedback","requestBody":null,"status":200,"responseBody":{"environment":"synthetic-local-only","scope":"recent-observed-requests","retentionLimit":1000,"observations":1,"buckets":[{"kind":"text_offer","outcome":"offer","reason":"verified_synthetic_offer","count":1}],"proposals":[],"actualModelCostMinor":0,"modelUsed":false,"automaticPromotion":false}},"observed":null}]},{"id":"s2","tenant":"merchant-a","steps":[{"id":"discovery","type":"discovery","actor":"merchant-a-buyer","exchange":{"method":"GET","path":"/.well-known/agent-card.json","requestBody":null,"status":200,"responseBody":{"name":"Local synthetic commerce seller","description":"Routes a scoped synthetic buyer to its fixture merchant. No real orders or payments.","version":"0.3.0","supportedInterfaces":[{"url":"[local synthetic endpoint redacted]/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"capabilities":{"streaming":false,"pushNotifications":false,"extendedAgentCard":false},"defaultInputModes":["application/json","text/plain"],"defaultOutputModes":["application/json"],"skills":[{"id":"verified-synthetic-offer","name":"Find verified synthetic offers","description":"Accepts one structured intent, a supported bounded English/Danish text request, or an explicitly authorized structured handoff. No purchase execution.","tags":["commerce","product-discovery","synthetic-only"],"inputModes":["application/json","text/plain"],"outputModes":["application/json"]}],"securitySchemes":{"bearer":{"httpAuthSecurityScheme":{"scheme":"Bearer"}}},"securityRequirements":[{"schemes":{"bearer":{"list":[]}}}]}},"observed":null},{"id":"no-match","type":"offer-request","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-1","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-1","parts":[{"text":"Find 1 silk accessory with a total budget of 300 DKK"}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-1","result":{"message":{"role":"ROLE_AGENT","messageId":"message-2","contextId":"context-1","parts":[{"data":{"kind":"intent","intent":{"locale":"en","category":"accessories","budgetMinor":30000,"currency":"DKK","quantity":1,"attributes":{"material":"silk"}},"response":{"requestId":"request-1","seller":"Merchant A (synthetic)","status":"no_match","reason":"no_qualified_product","offers":[],"agentVersion":"synthetic-deterministic-v1"}}}]}}}},"observed":null},{"id":"feedback","type":"owner-feedback","actor":"merchant-a-owner","exchange":{"method":"GET","path":"/api/merchant/feedback","requestBody":null,"status":200,"responseBody":{"environment":"synthetic-local-only","scope":"recent-observed-requests","retentionLimit":1000,"observations":1,"buckets":[{"kind":"text_offer","outcome":"no_match","reason":"no_qualified_product","count":1}],"proposals":[],"actualModelCostMinor":0,"modelUsed":false,"automaticPromotion":false}},"observed":null}]},{"id":"s3","tenant":"merchant-a","steps":[{"id":"discovery","type":"discovery","actor":"merchant-a-buyer","exchange":{"method":"GET","path":"/.well-known/agent-card.json","requestBody":null,"status":200,"responseBody":{"name":"Local synthetic commerce seller","description":"Routes a scoped synthetic buyer to its fixture merchant. No real orders or payments.","version":"0.3.0","supportedInterfaces":[{"url":"[local synthetic endpoint redacted]/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"capabilities":{"streaming":false,"pushNotifications":false,"extendedAgentCard":false},"defaultInputModes":["application/json","text/plain"],"defaultOutputModes":["application/json"],"skills":[{"id":"verified-synthetic-offer","name":"Find verified synthetic offers","description":"Accepts one structured intent, a supported bounded English/Danish text request, or an explicitly authorized structured handoff. No purchase execution.","tags":["commerce","product-discovery","synthetic-only"],"inputModes":["application/json","text/plain"],"outputModes":["application/json"]}],"securitySchemes":{"bearer":{"httpAuthSecurityScheme":{"scheme":"Bearer"}}},"securityRequirements":[{"schemes":{"bearer":{"list":[]}}}]}},"observed":null},{"id":"clarify","type":"offer-request","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-1","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-1","parts":[{"text":"Find 1 linen clothing item with a total budget of 800 DKK"}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-1","result":{"message":{"role":"ROLE_AGENT","messageId":"message-2","contextId":"context-1","parts":[{"data":{"kind":"intent","intent":{"locale":"en","category":"clothing","budgetMinor":80000,"currency":"DKK","quantity":1,"attributes":{"material":"linen"}},"response":{"requestId":"request-1","seller":"Merchant A (synthetic)","status":"clarify","reason":"required_size","offers":[],"agentVersion":"synthetic-deterministic-v1"}}}]}}}},"observed":null},{"id":"offer-size-m","type":"offer-request","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-2","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-3","parts":[{"text":"Find 1 linen clothing item in size M with a total budget of 800 DKK"}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-2","result":{"message":{"role":"ROLE_AGENT","messageId":"message-4","contextId":"context-2","parts":[{"data":{"kind":"intent","intent":{"locale":"en","category":"clothing","budgetMinor":80000,"currency":"DKK","quantity":1,"attributes":{"material":"linen","size":"m"}},"response":{"requestId":"request-2","seller":"Merchant A (synthetic)","status":"offer","reason":"verified_synthetic_offer","offers":[{"offerId":"offer-1","sku":"P-SHIRT-2","name":"Synthetic linen shirt M","priceMinor":74900,"currency":"DKK","quantity":1,"availableQuantity":4,"totalMinor":74900,"revision":1,"releaseVersion":1,"sourceRef":"fixture:merchant-a:P-SHIRT-2","observedMs":1798100000000,"expiresMs":1798100300000}],"agentVersion":"synthetic-deterministic-v1"}}}]}}}},"observed":null},{"id":"feedback","type":"owner-feedback","actor":"merchant-a-owner","exchange":{"method":"GET","path":"/api/merchant/feedback","requestBody":null,"status":200,"responseBody":{"environment":"synthetic-local-only","scope":"recent-observed-requests","retentionLimit":1000,"observations":2,"buckets":[{"kind":"text_offer","outcome":"clarify","reason":"required_size","count":1},{"kind":"text_offer","outcome":"offer","reason":"verified_synthetic_offer","count":1}],"proposals":[{"id":"review-required_size","reason":"required_size","observations":1,"hypothesis":"Review clarity of size clarification without guessing or relaxing constraints.","regressionCandidate":"required_attribute_clarification","classification":"learning_candidate","requiresReview":true,"automaticPromotion":false}],"actualModelCostMinor":0,"modelUsed":false,"automaticPromotion":false}},"observed":null}]},{"id":"s4","tenant":"merchant-b","steps":[{"id":"discovery","type":"discovery","actor":"merchant-b-buyer","exchange":{"method":"GET","path":"/.well-known/agent-card.json","requestBody":null,"status":200,"responseBody":{"name":"Local synthetic commerce seller","description":"Routes a scoped synthetic buyer to its fixture merchant. No real orders or payments.","version":"0.3.0","supportedInterfaces":[{"url":"[local synthetic endpoint redacted]/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"capabilities":{"streaming":false,"pushNotifications":false,"extendedAgentCard":false},"defaultInputModes":["application/json","text/plain"],"defaultOutputModes":["application/json"],"skills":[{"id":"verified-synthetic-offer","name":"Find verified synthetic offers","description":"Accepts one structured intent, a supported bounded English/Danish text request, or an explicitly authorized structured handoff. No purchase execution.","tags":["commerce","product-discovery","synthetic-only"],"inputModes":["application/json","text/plain"],"outputModes":["application/json"]}],"securitySchemes":{"bearer":{"httpAuthSecurityScheme":{"scheme":"Bearer"}}},"securityRequirements":[{"schemes":{"bearer":{"list":[]}}}]}},"observed":null},{"id":"offer","type":"offer-request","actor":"merchant-b-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-1","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-1","parts":[{"text":"Find 1 silk accessory with a total budget of 400 DKK"}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-1","result":{"message":{"role":"ROLE_AGENT","messageId":"message-2","contextId":"context-1","parts":[{"data":{"kind":"intent","intent":{"locale":"en","category":"accessories","budgetMinor":40000,"currency":"DKK","quantity":1,"attributes":{"material":"silk"}},"response":{"requestId":"request-1","seller":"Merchant B (synthetic)","status":"offer","reason":"verified_synthetic_offer","offers":[{"offerId":"offer-1","sku":"P-ACCESS-1","name":"Merchant B synthetic silk scarf","priceMinor":40000,"currency":"DKK","quantity":1,"availableQuantity":5,"totalMinor":40000,"revision":1,"releaseVersion":1,"sourceRef":"fixture:merchant-b:P-ACCESS-1","observedMs":1798100000000,"expiresMs":1798100300000}],"agentVersion":"synthetic-deterministic-v1"}}}]}}}},"observed":null},{"id":"feedback","type":"owner-feedback","actor":"merchant-b-owner","exchange":{"method":"GET","path":"/api/merchant/feedback","requestBody":null,"status":200,"responseBody":{"environment":"synthetic-local-only","scope":"recent-observed-requests","retentionLimit":1000,"observations":1,"buckets":[{"kind":"text_offer","outcome":"offer","reason":"verified_synthetic_offer","count":1}],"proposals":[],"actualModelCostMinor":0,"modelUsed":false,"automaticPromotion":false}},"observed":null}]},{"id":"s5","tenant":"merchant-a","steps":[{"id":"discovery","type":"discovery","actor":"merchant-a-buyer","exchange":{"method":"GET","path":"/.well-known/agent-card.json","requestBody":null,"status":200,"responseBody":{"name":"Local synthetic commerce seller","description":"Routes a scoped synthetic buyer to its fixture merchant. No real orders or payments.","version":"0.3.0","supportedInterfaces":[{"url":"[local synthetic endpoint redacted]/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"capabilities":{"streaming":false,"pushNotifications":false,"extendedAgentCard":false},"defaultInputModes":["application/json","text/plain"],"defaultOutputModes":["application/json"],"skills":[{"id":"verified-synthetic-offer","name":"Find verified synthetic offers","description":"Accepts one structured intent, a supported bounded English/Danish text request, or an explicitly authorized structured handoff. No purchase execution.","tags":["commerce","product-discovery","synthetic-only"],"inputModes":["application/json","text/plain"],"outputModes":["application/json"]}],"securitySchemes":{"bearer":{"httpAuthSecurityScheme":{"scheme":"Bearer"}}},"securityRequirements":[{"schemes":{"bearer":{"list":[]}}}]}},"observed":null},{"id":"offer","type":"offer-request","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-1","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-1","parts":[{"text":"Find 1 silk accessory with a total budget of 400 DKK"}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-1","result":{"message":{"role":"ROLE_AGENT","messageId":"message-2","contextId":"context-1","parts":[{"data":{"kind":"intent","intent":{"locale":"en","category":"accessories","budgetMinor":40000,"currency":"DKK","quantity":1,"attributes":{"material":"silk"}},"response":{"requestId":"request-1","seller":"Merchant A (synthetic)","status":"offer","reason":"verified_synthetic_offer","offers":[{"offerId":"offer-1","sku":"P-ACCESS-1","name":"Synthetic silk scarf","priceMinor":39900,"currency":"DKK","quantity":1,"availableQuantity":5,"totalMinor":39900,"revision":1,"releaseVersion":1,"sourceRef":"fixture:merchant-a:P-ACCESS-1","observedMs":1798100000000,"expiresMs":1798100300000}],"agentVersion":"synthetic-deterministic-v1"}}}]}}}},"observed":null},{"id":"second-discovery","type":"discovery","actor":"merchant-b-buyer","exchange":{"method":"GET","path":"/.well-known/agent-card.json","requestBody":null,"status":200,"responseBody":{"name":"Local synthetic commerce seller","description":"Routes a scoped synthetic buyer to its fixture merchant. No real orders or payments.","version":"0.3.0","supportedInterfaces":[{"url":"[local synthetic endpoint redacted]/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"capabilities":{"streaming":false,"pushNotifications":false,"extendedAgentCard":false},"defaultInputModes":["application/json","text/plain"],"defaultOutputModes":["application/json"],"skills":[{"id":"verified-synthetic-offer","name":"Find verified synthetic offers","description":"Accepts one structured intent, a supported bounded English/Danish text request, or an explicitly authorized structured handoff. No purchase execution.","tags":["commerce","product-discovery","synthetic-only"],"inputModes":["application/json","text/plain"],"outputModes":["application/json"]}],"securitySchemes":{"bearer":{"httpAuthSecurityScheme":{"scheme":"Bearer"}}},"securityRequirements":[{"schemes":{"bearer":{"list":[]}}}]}},"observed":null},{"id":"preflight","type":"client-preflight","actor":"merchant-b-buyer","exchange":null,"observed":{"clientMessage":"Offer not previously validated by this buyer client","rpcRequestsSent":0,"handoffsStored":0}},{"id":"refusal","type":"probe-refusal","actor":"merchant-b-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-2","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-3","parts":[{"data":{"handoff":{"offerId":"offer-1","authorize":true,"idempotencyKey":"idempotency-1"}}}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-2","error":{"code":-32602,"message":"Request cannot be fulfilled"}}},"observed":{"handoffsStored":0}},{"id":"control-unknown","type":"control-unknown-offer","actor":"merchant-b-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-3","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-4","parts":[{"data":{"handoff":{"offerId":"offer-2","authorize":true,"idempotencyKey":"idempotency-1"}}}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-3","error":{"code":-32602,"message":"Request cannot be fulfilled"}}},"observed":{"handoffsStored":0}},{"id":"control-rightful","type":"control-rightful","actor":"merchant-a-buyer","exchange":{"method":"POST","path":"/a2a","requestBody":{"jsonrpc":"2.0","id":"rpc-2","method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"message-3","parts":[{"data":{"handoff":{"offerId":"offer-1","authorize":true,"idempotencyKey":"idempotency-1"}}}]}}},"status":200,"responseBody":{"jsonrpc":"2.0","id":"rpc-2","result":{"message":{"role":"ROLE_AGENT","messageId":"message-5","contextId":"context-2","parts":[{"data":{"handoffId":"handoff-1","offerId":"offer-1","destination":"https://merchant-a.example.invalid/product/P-ACCESS-1","expiresMs":1798100120000,"simulated":true,"replayed":false}}]}}}},"observed":{"handoffsStored":1}},{"id":"feedback","type":"owner-feedback","actor":"merchant-a-owner","exchange":{"method":"GET","path":"/api/merchant/feedback","requestBody":null,"status":200,"responseBody":{"environment":"synthetic-local-only","scope":"recent-observed-requests","retentionLimit":1000,"observations":1,"buckets":[{"kind":"text_offer","outcome":"offer","reason":"verified_synthetic_offer","count":1}],"proposals":[],"actualModelCostMinor":0,"modelUsed":false,"automaticPromotion":false}},"observed":null}]}]}</script>
+<script>
+'use strict';
+(function () {
+  const data = JSON.parse(document.getElementById('capture-data').textContent);
+  const $ = id => document.getElementById(id);
+  const SCENARIOS = {
+    s1: ['1 · Offer and handoff', 'A verified offer, then an explicit simulated handoff and a recorded repeat.'],
+    s2: ['2 · Budget too low', 'Nothing qualifies, so the seller returns no offer instead of relaxing the budget.'],
+    s3: ['3 · Size needed', 'The seller asks for a size rather than guessing. The second request includes it.'],
+    s4: ['4 · Second tenant', 'The same first request in another authorized tenant. A separate recording, not a marketplace or price comparison.'],
+    s5: ['5 · Reuse refused', 'A second-tenant buyer tries another buyer\u2019s offer. The refusal is followed by two separately labelled controls.']
+  };
+  const ACTORS = { 'merchant-a-buyer': 'Merchant A buyer', 'merchant-b-buyer': 'Merchant B buyer', 'merchant-a-owner': 'Merchant A owner', 'merchant-b-owner': 'Merchant B owner' };
+  const TAGS = {
+    'handoff-repeat': 'Historical repeat from the recording',
+    'client-preflight': 'Client safeguard · nothing sent',
+    'probe-refusal': 'Protocol probe · the refusal under test',
+    'control-unknown-offer': 'Control · not the refusal under test',
+    'control-rightful': 'Separate control · not a user transaction'
+  };
+  let chosen = 0;
+  let index = 0;
+
+  const scenario = () => data.scenarios[chosen];
+  const current = () => scenario().steps[index];
+  const sent = step => step.exchange.requestBody.params.message.parts[0];
+  const reply = step => step.exchange.responseBody.result.message.parts[0].data;
+  const money = (minor, currency) => (minor / 100).toFixed(2) + ' ' + currency;
+  const words = text => String(text).split('_').join(' ');
+
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function facts(pairs) {
+    const list = el('dl');
+    for (const [name, value] of pairs) list.append(el('dt', name), el('dd', String(value)));
+    return list;
+  }
+  const headline = (text, tone) => el('p', text, tone ? 'headline ' + tone : 'headline');
+
+  function title(step) {
+    switch (step.type) {
+      case 'discovery': return 'Buyer reads the seller\u2019s agent card';
+      case 'offer-request': {
+        const response = reply(step).response;
+        if (response.status === 'offer') return 'Verified offer: ' + response.offers[0].sku + ' at ' + money(response.offers[0].totalMinor, response.offers[0].currency);
+        if (response.status === 'clarify') return 'Seller needs a size before offering';
+        return 'No offer: nothing qualifies';
+      }
+      case 'handoff': return 'Recorded handoff accepted, simulated';
+      case 'handoff-repeat': return 'Recorded repeat: same key, same handoff';
+      case 'client-preflight': return 'Buyer client refuses an offer it never validated';
+      case 'probe-refusal': return 'Seller refuses the reused offer';
+      case 'control-unknown-offer': return 'Control 1: an unknown offer gets the same answer';
+      case 'control-rightful': return 'Control 2: the rightful buyer\u2019s identical envelope is accepted';
+      default: return 'Owner reads this scenario\u2019s feedback';
+    }
+  }
+
+  function buyerView(step) {
+    switch (step.type) {
+      case 'discovery': return [
+        headline('Asks who is selling'),
+        facts([['Request', step.exchange.method + ' ' + step.exchange.path], ['Credential', 'Not used by this client for discovery']])
+      ];
+      case 'offer-request': return [headline('Sends a text request'), el('p', sent(step).text, 'quote')];
+      case 'handoff':
+      case 'handoff-repeat':
+      case 'probe-refusal':
+      case 'control-unknown-offer':
+      case 'control-rightful': {
+        const handoff = sent(step).data.handoff;
+        const raw = step.type !== 'handoff' && step.type !== 'handoff-repeat';
+        return [
+          headline(raw ? 'Sends a raw protocol envelope' : 'Explicitly authorizes a handoff'),
+          facts([['Offer', handoff.offerId], ['Authorized', handoff.authorize ? 'yes' : 'no'],
+            ['Idempotency key', handoff.idempotencyKey], ['Message', step.exchange.requestBody.params.message.messageId]])
+        ];
+      }
+      case 'client-preflight': return [
+        headline('Refused inside the buyer client', 'bad'),
+        el('p', step.observed.clientMessage, 'quote'),
+        facts([['RPC requests sent', step.observed.rpcRequestsSent]])
+      ];
+      default: return [el('p', 'No buyer action. The tenant owner reads feedback.', 'muted')];
+    }
+  }
+
+  function offerView(step) {
+    const result = reply(step);
+    const response = result.response;
+    const intent = result.intent;
+    const attributes = Object.entries(intent.attributes).map(pair => pair.join(': ')).join(', ');
+    const nodes = [
+      headline(response.status === 'offer' ? 'Returns a verified offer' : response.status === 'clarify' ? 'Asks for clarification' : 'Returns no offer',
+        response.status === 'offer' ? 'good' : 'bad'),
+      facts([['Understood as', intent.quantity + ' × ' + intent.category + ' (' + attributes + ')'],
+        ['Total budget', money(intent.budgetMinor, intent.currency)], ['Seller', response.seller],
+        ['Status', words(response.status)], ['Reason', words(response.reason)], ['Offers', response.offers.length]])
+    ];
+    for (const offer of response.offers) {
+      nodes.push(headline(offer.name), facts([['SKU', offer.sku], ['Total', money(offer.totalMinor, offer.currency)],
+        ['Stock', offer.availableQuantity], ['Source', offer.sourceRef], ['Offer', offer.offerId],
+        ['Expires (fixture time)', new Date(offer.expiresMs).toISOString()]]));
+    }
+    return nodes;
+  }
+
+  function sellerView(step) {
+    if (step.type === 'client-preflight') {
+      return [el('p', 'Not contacted.', 'muted'), facts([['Handoffs stored (harness check)', step.observed.handoffsStored]])];
+    }
+    const body = step.exchange.responseBody;
+    if (step.type === 'discovery') {
+      const route = body.supportedInterfaces[0];
+      return [
+        headline(body.name),
+        facts([['Protocol', 'A2A ' + route.protocolVersion + ' · ' + route.protocolBinding], ['Endpoint (placeholder)', route.url],
+          ['Skill', body.skills[0].name], ['Authentication', body.securitySchemes.bearer.httpAuthSecurityScheme.scheme + ' required for requests']])
+      ];
+    }
+    if (step.type === 'offer-request') return offerView(step);
+    if (step.type === 'owner-feedback') {
+      return [headline('Returns owner-only feedback'), facts([['Request', step.exchange.method + ' ' + step.exchange.path], ['HTTP status', step.exchange.status]])];
+    }
+    if (body.error) {
+      return [
+        headline('Refuses the request', 'bad'),
+        facts([['HTTP status', step.exchange.status], ['RPC code', body.error.code], ['RPC message', body.error.message],
+          ['Handoffs stored (harness check)', step.observed.handoffsStored]])
+      ];
+    }
+    const result = reply(step);
+    return [
+      headline(result.replayed ? 'Returns the existing handoff' : 'Creates a simulated handoff', 'good'),
+      facts([['Handoff', result.handoffId], ['Offer', result.offerId], ['Replayed', result.replayed ? 'yes' : 'no'],
+        ['Simulated', result.simulated ? 'yes' : 'no'], ['Destination (not visited)', result.destination],
+        ['Expires (fixture time)', new Date(result.expiresMs).toISOString()],
+        ['Handoffs stored (harness check)', step.observed.handoffsStored]])
+    ];
+  }
+
+  function feedbackView(step) {
+    if (step.type !== 'owner-feedback') return [el('p', 'Shown at the last step of each scenario.', 'muted')];
+    const feedback = step.exchange.responseBody;
+    const buckets = el('ul');
+    for (const bucket of feedback.buckets) buckets.append(el('li', words(bucket.outcome) + ' · ' + words(bucket.reason) + ': ' + bucket.count));
+    const nodes = [
+      facts([['Observed requests', feedback.observations], ['Model used', feedback.modelUsed ? 'yes' : 'no']]),
+      buckets,
+      el('p', 'Counts cover this scenario and tenant only. Handoffs are not observations.', 'muted')
+    ];
+    if (!feedback.proposals.length) nodes.push(el('p', 'No review proposals.'));
+    for (const proposal of feedback.proposals) {
+      nodes.push(headline('Needs human review: ' + words(proposal.reason)), el('p', proposal.hypothesis),
+        el('p', 'Fixed rule-based hypothesis. No learning and no automatic promotion.', 'muted'));
+    }
+    return nodes;
+  }
+
+  const atGate = () => scenario().id === 's1' && current().id === 'offer';
+  function canHandoff() {
+    if (!atGate()) return false;
+    const recorded = scenario().steps.find(step => step.id === 'handoff');
+    const response = reply(current()).response;
+    return Boolean(recorded) && response.status === 'offer' && sent(recorded).data.handoff.offerId === response.offers[0].offerId;
+  }
+  function handoffReason() {
+    if (canHandoff()) return 'Next pauses here. A handoff needs your explicit action.';
+    if (scenario().id === 's5') return 'Not available: scenario 5 has a labelled control, not a user handoff.';
+    if (scenario().id !== 's1') return 'Not available: only scenario 1 recorded a user handoff.';
+    if (index < scenario().steps.findIndex(step => step.id === 'offer')) return 'Available once the matching offer is on screen.';
+    return 'The recorded handoff is already shown. Restart to replay it.';
+  }
+
+  const picker = [];
+  function render() {
+    const focused = document.activeElement;
+    const steps = scenario().steps;
+    const step = current();
+    picker.forEach((button, n) => button.setAttribute('aria-pressed', String(n === chosen)));
+    $('progress').replaceChildren(...steps.map((unused, n) => el('li', undefined, n < index ? 'done' : n === index ? 'current' : '')));
+    $('status').textContent = 'Step ' + (index + 1) + ' of ' + steps.length + ' · ' + title(step);
+    $('scenario-note').textContent = SCENARIOS[scenario().id][1];
+    $('step-tag').textContent = TAGS[step.type] || '';
+    $('buyer-who').textContent = 'Acting: ' + ACTORS[step.actor];
+    $('buyer-body').replaceChildren(...buyerView(step));
+    $('seller-body').replaceChildren(...sellerView(step));
+    $('feedback-body').replaceChildren(...feedbackView(step));
+    $('raw-json').textContent = JSON.stringify({ step: step.id, actor: step.actor, exchange: step.exchange, harnessObserved: step.observed }, null, 2);
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === steps.length - 1 || atGate();
+    $('handoff').disabled = !canHandoff();
+    $('handoff-reason').textContent = handoffReason();
+    // Keep keyboard focus on an enabled control.
+    if (focused && focused.disabled) {
+      const target = ['handoff', 'next', 'prev', 'restart'].map($).find(button => !button.disabled);
+      if (target) target.focus();
+    }
+  }
+
+  data.scenarios.forEach((item, n) => {
+    const button = el('button', SCENARIOS[item.id][0]);
+    button.setAttribute('type', 'button');
+    button.setAttribute('data-testid', 'scenario');
+    button.setAttribute('data-scenario', item.id);
+    button.addEventListener('click', () => { chosen = n; index = 0; render(); });
+    picker.push(button);
+  });
+  $('picker').replaceChildren(...picker);
+
+  $('next').addEventListener('click', () => {
+    if (atGate() || index >= scenario().steps.length - 1) return;
+    index += 1;
+    render();
+  });
+  $('prev').addEventListener('click', () => { if (index > 0) { index -= 1; render(); } });
+  $('restart').addEventListener('click', () => { index = 0; render(); });
+  $('handoff').addEventListener('click', () => {
+    if (!canHandoff()) return;
+    index = scenario().steps.findIndex(step => step.id === 'handoff');
+    render();
+  });
+  // A held key must not carry from Next into the handoff button that receives focus.
+  document.addEventListener('keydown', event => {
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ') && event.target.tagName === 'BUTTON') event.preventDefault();
+  });
+
+  $('recorded-line').textContent = 'Recorded ' + data.capturedAt + '. Public replay with neutralized identifiers and internal provenance. Times inside the replay use a fixed fixture clock.';
+  $('evidence').replaceChildren(...[
+    ['Recorded date', data.capturedAt],
+    ['Fixture clock (not the recording time)', data.fixtureClock.iso],
+    ['Public redacted scenario data SHA-256', data.scenariosSha256]
+  ].flatMap(([name, value]) => [el('dt', name), el('dd', value)]));
+  render();
+}());
+</script>
+</body>
+</html>
